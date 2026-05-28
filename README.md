@@ -1,3 +1,165 @@
-# ExpressHub_DecisionJourney
+# 📦 Supply Chain Network Optimisation & Express Hub Strategy
 
-This document is a comprehensive business report analyzing and recommending the implementation of an Express Hub to optimize Fisher & Paykel Healthcare’s global supply chain for cost efficiency and service reliability.Supply Chain Challenges and Strategic GoalsFisher & Paykel Healthcare (FPH) faces rising logistics costs and service reliability issues due to reliance on sea and air freight, especially for urgent replenishments, with air freight accounting for 5% of volume but 16% of costs.﻿Growth in global demand and volatility increase supply chain complexity.Current decentralized model ensures flexibility but leads to high costs and vulnerability.Urgent replenishments heavily depend on expensive air freight, impacting profitability.﻿Strategic goal: optimize supply chain by reducing costs while maintaining 97% service level.﻿Current Supply Chain Structure and LimitationsFPH’s existing model involves direct shipments from NZ and Mexico plants to six sales offices via sea and air freight, with lead times of 8-12 weeks for sea and 1-3 weeks for air.﻿Sea freight is primary; air used for urgent needs.﻿Air freight triggers when stock drops below 40% of Target Stock Level (TSL).﻿Air shipments are only 5% of volume but 16% of total costs.﻿Certain routes lack sea freight options, relying solely on air freight.﻿Heavy reliance on air freight increases costs and reduces flexibility.﻿Proposed Express Hub Model and BenefitsFPH considers establishing a regional Express Hub at one of three sites (Plants 2000, 2030, 2040) to consolidate inbound shipments and enable truck-based urgent replenishments.﻿Hub consolidates sea freight from factories and dispatches truck shipments to nearby offices.﻿Aims to reduce reliance on costly air freight, improve cost efficiency, and enhance service levels.﻿Benefits include lower freight costs, faster replenishment, and better inventory management.﻿The model involves a two-tier system: factory to hub via sea/air, then hub to offices via truck.﻿Decision Logic and Inventory ParametersThe hub implementation involves balancing warehouse capacity, lead times, and service reliability, with safety stock adjustments via parameters Alpha (α) and Beta (β).﻿α increases safety stock at the hub for buffer capacity.﻿β reduces safety stock at non-hub offices, relying on the hub.﻿Simulation tests different α and β values to optimize costs and service levels.Replenishment decisions are made weekly, with truck capacity constraints of 70 CBM/week.﻿Key metrics: freight costs, service level (≥97%), and backorder rates (≤3%).Simulation Methodology and Data InputsA tick-based weekly simulation models real-world replenishment, demand, and shipment flows, using FY2023 data for accuracy.﻿Data includes forecasts, sales, freight costs, transit lanes, and volume in CBM.﻿Data cleaning involved merging, imputing missing values, and rounding sales.﻿Demand variability, seasonal patterns, and freight cost challenges were analyzed.﻿The model compares baseline (direct shipment) with hub scenarios, testing different safety stock policies.﻿Hub Candidate Evaluation and SelectionThree hub sites were tested through a multi-stage process: initial comparison, sample testing with relaxed backorder thresholds, and full dataset validation.﻿All hubs reduced costs and improved service over the baseline.Plant 2040 emerged as the most cost-effective, with the lowest total network cost (NZD 3.67M) and backorder rate (1.40%).﻿Plant 2040 had the lowest freight and labor costs, and optimal shipment flows.﻿Warehouse utilization at Plant 2040 increased to 23.32%, without exceeding capacity.﻿Benefits of Plant 2040 as the Optimal HubPlant 2040 outperformed other candidates in cost, operational efficiency, and resilience.﻿Freight costs at NZD 3.67M, lower than Plant 2030 (NZD 3.73M) and Plant 2000 (NZD 3.87M).﻿Truck shipment volume was 622 CBM, with the lowest cost per CBM.﻿Warehouse utilization increased, indicating efficient space use.Cost per CBM and operational resilience made Plant 2040 the best choice.﻿Scenario Validation and RobustnessTesting with a 10% sample dataset confirmed Plant 2040’s performance under different safety stock policies and backorder thresholds (2% and 3%).﻿At 2% backorder, α and β adjustments balanced safety stock.﻿At 3%, increased α and decreased β shifted inventory to the hub, maintaining performance.﻿Cost savings persisted even with relaxed service levels, demonstrating robustness.﻿Highest truck volumes and costs were for Destination 2020, confirming demand concentration.﻿Full Dataset Validation and Flow AnalysisFull validation showed Plant 2040’s cost advantage remains stable at NZD 3.54M–3.56M across scenarios.The largest truck volume (261,857 CBM) was for Destination 2020.﻿Hub dispatches effectively managed high-volume lanes, supporting cost efficiency.﻿The model confirmed the hub’s ability to absorb demand fluctuations while maintaining high service levels.﻿Conclusions and Strategic RecommendationsImplementing Plant 2040 as the Express Hub offers significant cost reductions, improved service levels, and operational resilience.﻿Cost savings: air freight costs (5% volume, 16% costs) can be reduced through consolidation.﻿Plant 2040 provides the best balance of cost, capacity, and flexibility.﻿Initial deployment should use α=1 and β=1, with ongoing parameter refinement.A phased operational rollout is recommended, with continuous monitoring and scenario testing.Future Steps and Improvement AreasTo maximize benefits, FPH should pursue:Pilot deployment at Plant 2040, tracking key performance metrics.﻿Improving forecast accuracy, especially for SKUs lacking forecasts.﻿Refining safety stock parameters at SKU and office levels.Updating models for FY24 and FY25 to ensure adaptability.Addressing operational constraints and expanding scenario analysis for micro-level optimization.Dynamic Replenishment Thresholds and Supply Chain OptimizationAdjusting replenishment thresholds can influence safety stock policies, network performance, and cost savings, supporting data-driven decision-making in complex global markets. - Testing alternative thresholds (e.g., 30% or 50%) to evaluate impact - More aggressive thresholds lead to higher safety stock levels - Conservative thresholds reduce safety stock but may risk stockouts - Aim to identify optimal balance between service levels and costsStakeholder Collaboration for Supply Chain IntegrationEngaging internal teams and 3PL partners ensures smooth operations and alignment with broader supply chain strategies at Fisher & Paykel Healthcare. - Collaborate with internal departments and third-party logistics providers - Ensure operational processes are seamlessly integrated - Align supply chain initiatives with FPH’s strategic goals - Foster communication to enhance responsiveness and efficiencyStrategic Benefits of Data-Driven Supply Chain DecisionsImplementing these steps positions Fisher & Paykel Healthcare for immediate cost savings and sustainable, informed decision-making amid global complexities. - Achieve immediate cost reductions through optimized policies - Build a resilient, responsive supply chain - Support long-term sustainability and adaptability - Leverage data insights for continuous improvement
+## Overview
+
+A supply chain analytics and network optimisation project focused on evaluating whether a centralized Express Hub model could reduce freight costs while maintaining high service levels across a global distribution network.
+
+Using FY2023 operational data, the project combined simulation modelling, inventory policy analysis, and scenario testing to evaluate how different hub configurations, replenishment strategies, and safety stock policies influence network cost, freight dependency, and operational resilience.
+
+The analysis was conducted as part of an industry-facing capstone project within the healthcare manufacturing and distribution sector. All company-specific identifiers, operational details, and datasets have been anonymised due to confidentiality requirements.
+
+---
+
+## Business Challenge
+
+The existing supply chain network relied heavily on direct factory-to-office replenishment using both sea and air freight.
+
+While the model provided flexibility, urgent replenishments created significant dependency on air freight:
+
+* air freight represented only a small percentage of shipment volume
+* but contributed disproportionately to total freight costs
+
+The project aimed to answer a central strategic question:
+
+> Can a centralized regional Express Hub reduce network cost and air freight dependency while maintaining target service levels?
+
+---
+
+## Objectives
+
+* Evaluate the feasibility of a centralized Express Hub network
+* Reduce freight cost while maintaining service reliability
+* Compare baseline and hub-based replenishment models
+* Optimise inventory and replenishment policies
+* Analyse trade-offs between cost, service level, and warehouse utilisation
+
+---
+
+## Supply Chain Context
+
+The network consisted of:
+
+* multiple manufacturing plants
+* regional sales offices
+* sea, air, and truck freight lanes
+* weekly replenishment cycles
+* rolling forecast and safety stock policies
+
+The proposed Express Hub model introduced:
+
+* centralized replenishment consolidation
+* truck-based urgent replenishment
+* reduced reliance on expensive air freight
+* improved inventory responsiveness across the network
+
+---
+
+## Analytical Approach
+
+### Data Preparation
+
+The project integrated multiple operational datasets, including:
+
+* weekly sales data
+* rolling forecasts
+* freight costs and lead times
+* product volume data
+* warehouse capacity data
+* transit lane information
+
+Key preparation steps included:
+
+* data cleaning and restructuring
+* merging operational datasets
+* exploratory data analysis
+* relationship and trend analysis
+* inventory and replenishment modelling
+
+---
+
+## Modelling & Simulation
+
+A tick-based weekly simulation model was developed to replicate real-world replenishment behaviour across the supply chain network.
+
+### Simulation Features
+
+* deterministic lead times
+* weekly replenishment logic
+* rolling forecast integration
+* inventory pipeline modelling
+* safety stock adjustments
+* freight utilisation tracking
+* warehouse capacity analysis
+
+The simulation compared:
+
+* the existing decentralized network
+* multiple centralized hub candidates
+* different inventory policy configurations
+
+Scenario testing was performed using varying inventory control parameters to evaluate cost-service trade-offs and network robustness.
+
+---
+
+## Key Insights
+
+* A centralized Express Hub model demonstrated strong potential to reduce air freight dependency while maintaining target service levels.
+* One hub configuration consistently emerged as the most cost-efficient option across multiple simulation scenarios.
+* Freight cost reductions were achieved without requiring additional warehouse capacity.
+* Inventory policy adjustments significantly influenced both freight efficiency and service reliability.
+* Product demand and shipment volume were highly concentrated across a small number of operational lanes and material groups.
+* The simulation framework demonstrated that strategic inventory positioning can improve both cost efficiency and operational resilience.
+
+---
+
+## Strategic Recommendations
+
+### Express Hub Implementation
+
+* Implement a phased rollout of the centralized hub model
+* Reduce dependency on urgent air freight replenishment
+* Use truck-based replenishment for regional responsiveness
+
+### Inventory Optimisation
+
+* Continuously refine safety stock policies across hub and non-hub locations
+* Improve forecast availability and replenishment visibility
+
+### Long-Term Network Strategy
+
+* Expand scenario testing using future operational datasets
+* Incorporate additional variables such as holding costs and dynamic demand behaviour
+* Continue evaluating network resilience under changing operational conditions
+
+---
+
+## 🛠️ Tools & Techniques
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Supply%20Chain-Network%20Optimisation-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Simulation-Modelling-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Inventory-Replenishment%20Logic-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Scenario-Testing-teal?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/EDA-Operational%20Analytics-green?style=for-the-badge" />
+</p>
+
+---
+
+## Project Focus
+
+What made this project particularly interesting was the balance between:
+
+* operational realism
+* strategic decision-making
+* inventory optimisation
+* cost-service trade-offs
+
+Rather than focusing purely on theoretical optimisation, the project explored how simulation and analytical modelling can support practical supply chain decisions in complex global distribution environments.
+
+---
+
+## ❗ Confidentiality Notice
+
+This repository intentionally contains only high-level project documentation.
+
+All operational data, simulation models, company identifiers, internal processes, and business-sensitive information have been excluded or anonymised to comply with confidentiality obligations.
